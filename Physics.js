@@ -133,24 +133,8 @@ const Physics = (entities, { touches, dispatch, events, time }) => {
 			if (isMatch("Player", "ground")) {
 				resetBall();
 			}
-
-			// Failsafe: if it hits the bottom boundary (missed the basket entirely)
-			if (isMatch("Player", "Boundary")) {
-				let ballBody = labelA === "Player" ? pair.bodyA : pair.bodyB;
-				if (ballBody.position.y > Constants.WINDOW_HEIGHT - 60) {
-					resetBall();
-				}
-			}
 		});
 	});
-
-	/* set the enemy2's gravity */
-	if (entities.Enemy2Square) {
-		Matter.Body.applyForce(entities.Enemy2Square.body, entities.Enemy2Square.body.position, {
-			x: 0,
-			y: 0.00001,
-		});
-	}
 
 	Matter.Engine.update(engine, time.delta);
 	return entities;
